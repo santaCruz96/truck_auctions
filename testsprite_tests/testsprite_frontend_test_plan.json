@@ -1,0 +1,520 @@
+[
+  {
+    "id": "TC001",
+    "title": "Submit a valid bet and see the success confirmation",
+    "description": "A user can enter a valid bet within the auction rules, preview the value without VAT, and submit it successfully.",
+    "category": "Place a bet",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click an auction card"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the bet tab"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid bet price within the allowed range"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the price without VAT preview is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Submit the bet"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Open an auction from the list",
+    "description": "A user can open an auction card from the list and reach the auction detail page.",
+    "category": "Auction list with filters",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click an auction card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the auction detail page is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Filter the auction list by cargo number and auction attributes",
+    "description": "A user can narrow the auction list using cargo number, status, type, city, date, and price filters and see the matching results.",
+    "category": "Auction list with filters",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type a cargo number into the cargo number filter"
+      },
+      {
+        "type": "action",
+        "description": "Toggle one auction status filter"
+      },
+      {
+        "type": "action",
+        "description": "Toggle one auction type filter"
+      },
+      {
+        "type": "action",
+        "description": "Enter a load city"
+      },
+      {
+        "type": "action",
+        "description": "Enter an unload city"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid load date range"
+      },
+      {
+        "type": "action",
+        "description": "Enter a price range"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the filtered auction cards are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Review auction details and switch between overview, bet, and history tabs",
+    "description": "A user can inspect the auction overview and move between the main detail tabs without leaving the auction.",
+    "category": "Auction detail overview",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click an auction card"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the bet tab"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the bets history tab"
+      },
+      {
+        "type": "action",
+        "description": "Return to the overview tab"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the auction overview content is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Reject a bet that is below the minimum, above the maximum, or off step",
+    "description": "A user sees validation feedback when the bet price violates the auction rules and the form remains available.",
+    "category": "Place a bet",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click an auction card"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the bet tab"
+      },
+      {
+        "type": "action",
+        "description": "Enter a bet price below the allowed minimum"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation error is visible"
+      },
+      {
+        "type": "action",
+        "description": "Enter a bet price above the allowed maximum"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation error is visible"
+      },
+      {
+        "type": "action",
+        "description": "Enter a bet price that does not match the required step"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation error is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Filter the auction list by participation flags",
+    "description": "A user can reduce the list to auctions that are available for bidding or auctions where they already participated.",
+    "category": "Auction list with filters",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Enable the filter for only available auctions"
+      },
+      {
+        "type": "action",
+        "description": "Enable the filter for only auctions where participation exists"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the auction list is reduced to matching cards"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "View bets history from the direct bets page",
+    "description": "A user can open an auction's bets history page and see the bets summary and table for that auction.",
+    "category": "Bets history",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auctions/$auctionUuid/bets"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the bets history summary is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the bets table is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify bet participant details and status information are displayed in the table"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "View the auction bet history table",
+    "description": "A user can open the bets history tab and review the table of bids for the selected auction.",
+    "category": "Auction detail overview",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click an auction card"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the bets history tab"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the bets history table is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Open bets history from auction detail",
+    "description": "A user can switch from an auction detail page to the bets history tab and view the same auction's bet records.",
+    "category": "Bets history",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auctions/$auctionUuid"
+      },
+      {
+        "type": "action",
+        "description": "Click the tab for bet history"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the bets history table is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify bet rows are displayed for the current auction"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Reject zero, negative, and non-numeric bet values",
+    "description": "A user sees validation feedback when entering zero, a negative number, or a non-numeric bet value.",
+    "category": "Place a bet",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click an auction card"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the bet tab"
+      },
+      {
+        "type": "action",
+        "description": "Enter zero into the bet field"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation error is visible"
+      },
+      {
+        "type": "action",
+        "description": "Enter a negative value into the bet field"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation error is visible"
+      },
+      {
+        "type": "action",
+        "description": "Enter a non-numeric value into the bet field"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation error is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "See bets table columns and row details",
+    "description": "A user can inspect the bets table and find the key information needed to compare bids.",
+    "category": "Bets history",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auctions/$auctionUuid/bets"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify participant identifiers are displayed in the bets table"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify contact details and price information are displayed in the bets table"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify date and status indicators are displayed in the bets table"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Move through paginated auction results",
+    "description": "A user can move to another page of auction cards and see a different set of results.",
+    "category": "Auction list with filters",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Move to the next page of results"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a different set of auction cards is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Start placing a bet from an open auction with no bets",
+    "description": "When an auction has no bets and betting is open, a user can start the bet flow from the bets history page.",
+    "category": "Bets history",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auctions/$auctionUuid/bets"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to place a bet"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the bet entry flow is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user can proceed to enter a new bet"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC014",
+    "title": "See the total bets and participant counts",
+    "description": "A user can view the summary counts for bets and participants on the bets history page.",
+    "category": "Bets history",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auctions/$auctionUuid/bets"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the total bets count is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the participant count is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC015",
+    "title": "Clear auction list filters and return to the default list",
+    "description": "A user can reset all filters and see the default auction list again.",
+    "category": "Auction list with filters",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type a cargo number into the cargo number filter"
+      },
+      {
+        "type": "action",
+        "description": "Toggle one auction status filter"
+      },
+      {
+        "type": "action",
+        "description": "Reset all filters"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the default auction list is displayed again"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC016",
+    "title": "Return to the auction overview from bets history",
+    "description": "A user can move from bets history back to the auction overview without losing the auction context.",
+    "category": "Bets history",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auctions/$auctionUuid/bets"
+      },
+      {
+        "type": "action",
+        "description": "Click the tab for the auction overview"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the auction overview content is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the current auction details remain visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC017",
+    "title": "Return to the list from an auction detail page",
+    "description": "A user can navigate back from an auction detail page to the auction list.",
+    "category": "Auction detail overview",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click an auction card"
+      },
+      {
+        "type": "action",
+        "description": "Navigate back to the list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the auction list is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC018",
+    "title": "See a visible empty state when no bets are available",
+    "description": "A user can recognize that an auction has no bets yet and the page shows an empty state instead of an empty table.",
+    "category": "Bets history",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /auctions/$auctionUuid/bets"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an empty state message is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the bets table is not shown"
+      }
+    ],
+    "priority": "Low"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "executionArgs": {
+    "projectName": "crm-app-template",
+    "projectPath": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\slavik\\tests\\crm-app-template",
+    "testIds": [],
+    "additionalInstruction": "The app is a CRM-style auction request list. MSW mock API is enabled only in dev mode (per AGENTS.md), so the running dev server on port 3000 is the correct target. No login flow exists. Test the auction list filters, auction detail tabs, placing a bet (validation + success), and bets history.",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-6HpwZG8aNh96aSnSI3X_U0WHcTcZ9zHhclTKFJlobQ8LD_bWq0Tix8YPlCJuBQevNaF37kNQeR3CqW0ok5z5CVElynPOfyvKZbUTFRJl3NkfMXsOdvQXTPd6uwzU3XupwvM"
+    }
+  },
+  "serverPort": 55059
+}

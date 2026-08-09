@@ -1,0 +1,151 @@
+.header {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--color-border-strong);
+}
+
+.back {
+  margin-bottom: 14px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.priceHero {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent-text);
+}
+
+.priceHeroHint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+}
+
+.tabs {
+  margin-bottom: 22px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.contact {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+}
+
+.contactName {
+  font-weight: 600;
+}
+
+.contactPhone {
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.betsMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+}
+
+.betsMeta b {
+  color: var(--color-accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.betRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.betRowName {
+  font-weight: 600;
+}
+
+.betRowHint {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.betPrice {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+
+.betPriceVat {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.betStatus {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}

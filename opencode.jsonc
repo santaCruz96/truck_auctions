@@ -1,0 +1,13 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "mcp": {
+        "TestSprite": {
+            "type": "local",
+            "command": ["npx", "-y", "@testsprite/testsprite-mcp@latest"],
+            "enabled": true,
+            "environment": {
+                "API_KEY": "sk-user-6HpwZG8aNh96aSnSI3X_U0WHcTcZ9zHhclTKFJlobQ8LD_bWq0Tix8YPlCJuBQevNaF37kNQeR3CqW0ok5z5CVElynPOfyvKZbUTFRJl3NkfMXsOdvQXTPd6uwzU3XupwvM"
+            }
+        }
+    }
+}

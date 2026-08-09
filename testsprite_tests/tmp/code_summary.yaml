@@ -1,0 +1,114 @@
+version: "2"
+type: frontend
+tech_stack:
+  - typescript
+  - react
+  - vite
+  - tanstack-router
+  - tanstack-query
+  - react-hook-form
+  - zod
+  - zustand
+  - msw
+routes:
+  - path: /
+    file: src/pages/auction-list/ui/AuctionListPage.component.tsx
+    auth_required: false
+    description: Auction requests list page with filters, cards grid and pagination
+  - path: /auctions/$auctionUuid
+    file: src/pages/auction-detail/ui/AuctionDetailLayout.component.tsx
+    auth_required: false
+    description: Auction detail layout with overview, bet and bets history tabs
+  - path: /auctions/$auctionUuid/bet
+    file: src/pages/auction-detail/ui/AuctionBetSection.component.tsx
+    auth_required: false
+    description: Place or change a bet on the auction
+  - path: /auctions/$auctionUuid/bets
+    file: src/pages/auction-detail/ui/AuctionBetsSection.component.tsx
+    auth_required: false
+    description: Auction bets history table
+features:
+  - name: Auction list with filters
+    description: List auction requests filtered by cargo number, statuses, auction types, cities, dates, price range and participation flags
+    files:
+      - src/pages/auction-list/ui/AuctionListPage.component.tsx
+      - src/features/auction-filters/ui/FiltersPanel.component.tsx
+      - src/entities/auction/ui/AuctionCard.component.tsx
+      - src/entities/auction/api/auctions-api.ts
+    entry_route: /
+    user_interactions:
+      - View list of auction cards with cargo number, route, price, badges
+      - Type cargo number into filter input (debounced)
+      - Toggle auction status filters (Planning, Auction, DeterminateWinner, WaitDeal, InProgress, Finished, Stopped)
+      - Toggle "my participation" trading status filters
+      - Toggle auction type filters (Request, Up, Down, FixPrice)
+      - Type load city and unload city
+      - Pick load date from/to
+      - Enter price from/to range
+      - Check "only available for bet" and "only where I participated"
+      - Reset all filters
+      - Paginate through results
+      - Click a card to open auction detail
+    api_calls:
+      - method: POST
+        endpoint: /api/v1/auctions/list
+    auth_required: false
+  - name: Auction detail overview
+    description: Show detailed auction info including cargo, route, trading parameters and contact person
+    files:
+      - src/pages/auction-detail/ui/AuctionDetailLayout.component.tsx
+      - src/pages/auction-detail/ui/AuctionOverviewSection.component.tsx
+      - src/entities/auction/api/auctions-api.ts
+    entry_route: /auctions/$auctionUuid
+    user_interactions:
+      - Open an auction from the list
+      - View title, badges (type, status, my participation), current price
+      - Switch between Обзор / Сделать ставку / Ставки tabs
+      - Navigate back to list
+    api_calls:
+      - method: GET
+        endpoint: /api/v1/auctions/:auctionUuid
+    auth_required: false
+  - name: Place a bet
+    description: Submit a bid with a price validated against auction trading rules
+    files:
+      - src/features/set-bet/ui/BetForm.component.tsx
+      - src/features/set-bet/model/set-bet-schema.ts
+      - src/entities/auction/api/auctions-api.ts
+    entry_route: /auctions/$auctionUuid/bet
+    user_interactions:
+      - View current price, available price, min, max, step and measurement unit
+      - Enter a price into the bet field
+      - See price without VAT preview
+      - Submit the bet and get success toast
+      - See validation errors for invalid price (below current, above max, wrong step, etc.)
+    api_calls:
+      - method: POST
+        endpoint: /api/v1/auctions/:auctionUuid/bets
+    auth_required: false
+  - name: Bets history
+    description: Table of all bets with place, carrier, contact, price with/without VAT, date and status badges
+    files:
+      - src/pages/auction-detail/ui/AuctionBetsSection.component.tsx
+      - src/entities/bet/model/mappers.ts
+      - src/entities/auction/api/auctions-api.ts
+    entry_route: /auctions/$auctionUuid/bets
+    user_interactions:
+      - Open bets tab from auction detail
+      - View total bet count and participants count
+      - See table rows with place, carrier name, INN, contact, prices, date, status badges (Winner/You/Counter/rejected)
+      - Click "Сделать ставку" button when no bets exist and betting is open
+    api_calls:
+      - method: GET
+        endpoint: /api/v1/auctions/:auctionUuid/bets
+    auth_required: false
+known_limitations:
+  - issue: No login/authentication page exists; app is mock-only and uses a fixed current user
+    location: src/shared/config/user.ts
+    impact: No credential login flow can be tested
+  - issue: MSW mock API is enabled only in dev mode (import.meta.env.DEV); production/preview build has no backend and API calls fail
+    location: src/main.tsx
+    impact: Manual/e2e testing must run via npm run dev, never npm run preview
+  - issue: Filters and bets state are reset on page reload (data lives in the MSW in-memory db)
+    location: src/mocks/db/store.ts
+    impact: New bets persist only for the current session

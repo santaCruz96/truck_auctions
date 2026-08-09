@@ -1,0 +1,43 @@
+:root {
+  --color-bg: #f2efe8;
+  --color-surface: #fbfaf6;
+  --color-surface-alt: #ede8de;
+  --color-border: #ddd7c9;
+  --color-border-strong: #c3baa8;
+
+  --color-text: #1d1a15;
+  --color-text-secondary: #5f594d;
+  --color-text-muted: #8f887b;
+
+  --color-accent: #e8590c;
+  --color-accent-hover: #c2410c;
+  --color-accent-soft: #fdeede;
+  --color-accent-text: #ab3905;
+
+  --color-success: #14753b;
+  --color-success-soft: #e2f2e6;
+  --color-danger: #c62828;
+  --color-danger-soft: #fbe6e4;
+  --color-warning: #96600a;
+  --color-warning-soft: #f8edd8;
+  --color-info: #17607c;
+  --color-info-soft: #e1f0f5;
+  --color-muted-soft: #ece8de;
+
+  --radius-sm: 5px;
+  --radius-md: 9px;
+  --radius-lg: 13px;
+
+  --shadow-sm: 0 1px 2px rgba(30, 26, 18, 0.07);
+  --shadow-md: 0 12px 32px rgba(38, 30, 16, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(232, 89, 12, 0.22);
+
+  --font-display: "Oswald", "Golos Text", system-ui, sans-serif;
+  --font-family: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+
+  --caps: 0.06em;
+  --header-height: 64px;
+  --page-max-width: 1220px;
+}
